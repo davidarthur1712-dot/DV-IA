@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DV AI | Sports Design</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090909;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  height: 75px;
+  background: #111;
+  border-bottom: 1px solid #292929;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 12px;
+}
+
+.logo {
+  background: #e51c2a;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+header h2 {
+  margin: 0;
+}
+
+header small {
+  color: #aaa;
+}
+
+main {
+  max-width: 750px;
+  margin: auto;
+  padding: 25px 16px;
+}
+
+.hero {
+  text-align: center;
+  margin: 45px 0 30px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.hero span {
+  color: #f12b38;
+}
+
+.hero p {
+  color: #aaa;
+  line-height: 1.5;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.feature {
+  background: #171717;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.feature b {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.feature small {
+  color: #aaa;
+}
+
+.chat {
+  background: #151515;
+  border: 1px solid #303030;
+  border-radius: 16px;
+  padding: 15px;
+}
+
+.messages {
+  height: 260px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 12px;
+  max-width: 90%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.bot {
+  background: #252525;
+  align-self: flex-start;
+}
+
+.user {
+  background: #b51c29;
+  align-self: flex-end;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: #252525;
+  color: white;
+  border: 1px solid #444;
+  padding: 14px;
+  border-radius: 10px;
+  outline: none;
+}
+
+button {
+  background: #e51c2a;
+  color: white;
+  border: none;
+  padding: 12px 17px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DV</div>
+  <div>
+    <h2>DV AI</h2>
+    <small>SPORTS DESIGN INTELLIGENCE</small>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <h1>Seu designer <span>esportivo</span> com IA.</h1>
+  <p>
+    Ideias, criatividade e inovação para transformar
+    seus projetos esportivos.
+  </p>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <b>🎨 Artes esportivas</b>
+    <small>Ideias para artes profissionais.</small>
+  </div>
+  <div class="feature">
+    <b>⚽ Contratações</b>
+    <small>Textos e conceitos visuais.</small>
+  </div>
+  <div class="feature">
+    <b>🛡️ Escudos</b>
+    <small>Conceitos para clubes.</small>
+  </div>
+  <div class="feature">
+    <b>🏆 Competições</b>
+    <small>Identidade para campeonatos.</small>
+  </div>
+</section>
+
+<section class="chat">
+  <h3>💬 Converse com a DV AI</h3>
+
+  <div class="messages" id="messages">
+    <div class="message bot">
+      Olá! Sou a DV AI! ⚽
+
+      Estou aqui para ajudar com seus projetos
+      de design esportivo.
+
+      O que vamos criar hoje?
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input id="prompt"
+      placeholder="Digite sua mensagem..."
+      autocomplete="off">
+    <button onclick="sendMessage()">Enviar</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  DV SPORTS © 2026 — TODOS OS DIREITOS RESERVADOS
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("prompt");
+  const messages = document.getElementById("messages");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  const user = document.createElement("div");
+  user.className = "message user";
+  user.textContent = text;
+  messages.appendChild(user);
+
+  const bot = document.createElement("div");
+  bot.className = "message bot";
+  bot.textContent =
+    "Recebi seu pedido! Em breve estarei conectada à inteligência artificial. 🚀";
+  messages.appendChild(bot);
+
+  input.value = "";
+  messages.scrollTop = messages.scrollHeight;
+}
+
+document.getElementById("prompt")
+.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
