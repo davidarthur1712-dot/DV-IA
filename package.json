@@ -1,0 +1,14 @@
+
+{
+  "name": "dv-ai",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "DV AI - Sports Design",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "openai": "^7.0.0"
+  }
+}
